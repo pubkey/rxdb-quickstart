@@ -6,7 +6,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>RxDB Quickstart • TodoMVC</title>
+    <title>RxDB Quickstart - WebRTC Sync</title>
 </head>
 
 <body>
@@ -17,6 +17,13 @@
             target="_blank"
         >Fork me on GitHub</a>
     </span>
+
+    <nav class="sync-nav">
+        <span class="sync-nav-label">Sync method:</span>
+        <a href="index.html" class="sync-nav-link active">WebRTC</a>
+        <a href="google-drive.html" class="sync-nav-link">Google Drive</a>
+        <a href="onedrive.html" class="sync-nav-link">OneDrive</a>
+    </nav>
 
     <section class="todoapp">
         <header class="header">
@@ -72,12 +79,6 @@
             <footer class="footer">
                 <span class="todo-count"></span>
                 <ul class="filters">
-                    <!-- <li>
-                        <a class="selected">All</a>
-                    </li> -->
-                    <!-- <li>
-                        <a>Completed</a>
-                    </li> -->
                 </ul>
                 <button
                     class="clear-completed"
@@ -87,7 +88,6 @@
         </section>
     </section>
     <footer class="info">
-        <!-- <p>Double-click to edit a todo</p> -->
         <p>Written by <a
                 href="https://github.com/pubkey"
                 target="_blank"
