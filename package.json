@@ -44,6 +44,6 @@
     "webpack": "5.107.2",
     "webpack-bundle-analyzer": "5.4.3",
     "webpack-cli": "7.3.3",
-    "webpack-dev-server": "6.2.0"
+    "webpack-dev-server": "6.2.1"
   }
 }
