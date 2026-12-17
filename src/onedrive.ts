@@ -5,8 +5,6 @@ import { handleOAuthPopupCallback, getRedirectUri } from './oauth-popup.js';
 import { setupCloudLogin } from './cloud-login.js';
 import './style.css';
 
-// set by webpack from the MICROSOFT_CLIENT_ID environment variable
-declare var MICROSOFT_CLIENT_ID: string;
 const SCOPES = 'Files.ReadWrite';
 
 (async () => {
@@ -21,19 +19,19 @@ const SCOPES = 'Files.ReadWrite';
     setupCloudLogin({
         providerName: 'OneDrive',
         buttonId: 'onedrive-login-btn',
-        clientId: MICROSOFT_CLIENT_ID,
-        clientIdEnvVar: 'MICROSOFT_CLIENT_ID',
-        buildAuthUrl: state => 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize' +
-            '?client_id=' + encodeURIComponent(MICROSOFT_CLIENT_ID) +
+        clientIdStorageKey: 'rxdb-quickstart-microsoft-client-id',
+        buildAuthUrl: (clientId, state) => 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize' +
+            '?client_id=' + encodeURIComponent(clientId) +
             '&redirect_uri=' + encodeURIComponent(getRedirectUri()) +
             '&response_type=token' +
             '&scope=' + encodeURIComponent(SCOPES) +
             '&state=' + encodeURIComponent(state),
-        async startReplication(authToken) {
+        async startReplication(clientId, authToken) {
             const replicationState = await replicateMicrosoftOneDrive<TodoDocType>({
                 collection: database.todos,
                 replicationIdentifier: 'onedrive-todos',
                 oneDrive: {
+                    oauthClientId: clientId,
                     authToken,
                     folderPath: 'rxdb-quickstart/todos'
                 },

@@ -36,12 +36,7 @@ if (process.argv.join(',').includes('mode=production')) {
     mode = 'production';
 }
 
-plugins.push(new webpack.DefinePlugin({
-    mode: JSON.stringify(mode),
-    // OAuth client ids for the cloud sync pages, e.g. `GOOGLE_CLIENT_ID=xxx npm run build`
-    GOOGLE_CLIENT_ID: JSON.stringify(process.env.GOOGLE_CLIENT_ID || ''),
-    MICROSOFT_CLIENT_ID: JSON.stringify(process.env.MICROSOFT_CLIENT_ID || '')
-}));
+plugins.push(new webpack.DefinePlugin({ mode: JSON.stringify(mode) }));
 
 module.exports = {
     entry: {

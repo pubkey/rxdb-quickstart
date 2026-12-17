@@ -51,6 +51,50 @@
 .cloud-login {
     padding: 10px 15px;
     display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.client-id-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.client-id-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: monospace;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.client-id-input:focus {
+    outline: none;
+    border-color: #b83f45;
+}
+
+.client-id-input:disabled {
+    background: #f5f5f5;
+    color: #999;
+}
+
+.client-id-hint {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+.redirect-uri {
+    font-family: monospace;
+    color: #333;
+}
+
+.cloud-login-actions {
+    display: flex;
     align-items: center;
     gap: 12px;
 }

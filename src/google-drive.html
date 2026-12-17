@@ -42,10 +42,24 @@
                 >Google Drive</a> so your data syncs across all your devices.
             </p>
             <div class="cloud-login">
-                <button id="google-login-btn" class="login-btn login-btn-google">
-                    Sign in with Google
-                </button>
-                <span id="login-status" class="login-status">Not connected</span>
+                <label for="client-id-input" class="client-id-label">Google OAuth client ID</label>
+                <input
+                    id="client-id-input"
+                    class="client-id-input"
+                    placeholder="1234567890-abc123.apps.googleusercontent.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <p class="client-id-hint">
+                    Create a "Web application" OAuth client in the Google Cloud Console and add
+                    <span id="redirect-uri" class="redirect-uri"></span> as an authorized redirect URI.
+                </p>
+                <div class="cloud-login-actions">
+                    <button id="google-login-btn" class="login-btn login-btn-google">
+                        Sign in with Google
+                    </button>
+                    <span id="login-status" class="login-status">Not connected</span>
+                </div>
             </div>
             <hr>
             <input

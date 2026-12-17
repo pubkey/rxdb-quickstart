@@ -42,10 +42,24 @@
                 >Microsoft OneDrive</a> so your data syncs across all your devices.
             </p>
             <div class="cloud-login">
-                <button id="onedrive-login-btn" class="login-btn login-btn-onedrive">
-                    Sign in with Microsoft
-                </button>
-                <span id="login-status" class="login-status">Not connected</span>
+                <label for="client-id-input" class="client-id-label">Microsoft application (client) ID</label>
+                <input
+                    id="client-id-input"
+                    class="client-id-input"
+                    placeholder="00000000-0000-0000-0000-000000000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <p class="client-id-hint">
+                    Register an app in Microsoft Entra with a "Single-page application" platform and add
+                    <span id="redirect-uri" class="redirect-uri"></span> as its redirect URI.
+                </p>
+                <div class="cloud-login-actions">
+                    <button id="onedrive-login-btn" class="login-btn login-btn-onedrive">
+                        Sign in with Microsoft
+                    </button>
+                    <span id="login-status" class="login-status">Not connected</span>
+                </div>
             </div>
             <hr>
             <input

@@ -1,48 +1,75 @@
 import { getById } from './shared-ui.js';
-import { loginWithPopup } from './oauth-popup.js';
+import { loginWithPopup, getRedirectUri } from './oauth-popup.js';
 
 type CloudLoginOptions = {
     providerName: string;
     buttonId: string;
     /**
-     * OAuth client id, injected at build time.
-     * Empty when the app was built without one.
+     * localStorage key under which the OAuth client id the user typed in is remembered.
      */
-    clientId: string;
-    clientIdEnvVar: string;
-    buildAuthUrl: (state: string) => string;
-    startReplication: (authToken: string) => Promise<void>;
+    clientIdStorageKey: string;
+    buildAuthUrl: (clientId: string, state: string) => string;
+    startReplication: (clientId: string, authToken: string) => Promise<void>;
 };
+
+// localStorage can be unavailable (private mode, blocked site data), so never let it break the page
+function readStored(key: string): string {
+    try {
+        return localStorage.getItem(key) || '';
+    } catch (err) {
+        return '';
+    }
+}
+function writeStored(key: string, value: string) {
+    try {
+        if (value) {
+            localStorage.setItem(key, value);
+        } else {
+            localStorage.removeItem(key);
+        }
+    } catch (err) { }
+}
 
 export function setupCloudLogin(opts: CloudLoginOptions) {
     const $loginBtn = getById<HTMLButtonElement>(opts.buttonId);
+    const $clientIdInput = getById<HTMLInputElement>('client-id-input');
     const $status = getById('login-status');
     const setStatus = (text: string, color: string) => {
         $status.textContent = text;
         $status.style.color = color;
     };
+    const getClientId = () => $clientIdInput.value.trim();
+    const updateButtonState = () => {
+        $loginBtn.disabled = !getClientId();
+    };
 
-    if (!opts.clientId) {
-        $loginBtn.disabled = true;
-        setStatus(
-            'Login is not configured: build the app with the ' + opts.clientIdEnvVar + ' environment variable set.',
-            '#b83f45'
-        );
-        return;
-    }
+    getById('redirect-uri').textContent = getRedirectUri();
+
+    $clientIdInput.value = readStored(opts.clientIdStorageKey);
+    updateButtonState();
+    $clientIdInput.oninput = () => {
+        writeStored(opts.clientIdStorageKey, getClientId());
+        updateButtonState();
+    };
 
     $loginBtn.onclick = async () => {
+        const clientId = getClientId();
+        if (!clientId) {
+            return;
+        }
         $loginBtn.disabled = true;
+        $clientIdInput.disabled = true;
         setStatus('Waiting for login in the popup window…', '#999');
         try {
-            const authToken = await loginWithPopup(opts.buildAuthUrl);
+            const authToken = await loginWithPopup(state => opts.buildAuthUrl(clientId, state));
             setStatus('Connecting…', '#999');
-            await opts.startReplication(authToken);
+            await opts.startReplication(clientId, authToken);
             $loginBtn.style.display = 'none';
             setStatus('Connected to ' + opts.providerName, '#4CAF50');
         } catch (err: any) {
             console.error(err);
             $loginBtn.disabled = false;
+            $clientIdInput.disabled = false;
             const isRxError = err && typeof err.code === 'string';
             setStatus(
                 isRxError
