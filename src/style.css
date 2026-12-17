@@ -66,8 +66,18 @@
     transition: opacity 0.2s;
 }
 
+.login-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 .login-btn:hover {
     opacity: 0.9;
+}
+
+.login-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .login-btn-google {
@@ -81,6 +91,14 @@
 .login-status {
     font-size: 13px;
     color: #999;
+}
+
+/* keep longer headlines (e.g. "Google Drive todos") on a single line */
+.todoapp h1 {
+    font-size: clamp(32px, 9vw, 60px);
+    line-height: 1.1;
+    white-space: nowrap;
+    top: -110px;
 }
 
 .description {
